@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add-student">Add Student</a>
+        <a href="/view-students">View Students</a>
+        <a href="/add-course">Add Course</a>
+        <a href="/view-courses">View Courses</a>
+    </nav>
+
+    <div class="container">
+        <h1>Add Course</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="course_name" placeholder="Course Name" required>
+            <input type="text" name="course_code" placeholder="Course Code" required>
+            <button type="submit">Add Course</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Student</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="name" value="{{ student.name }}" required>
+            <input type="text" name="roll_no" value="{{ student.roll_no }}" required>
+            <input type="email" name="email" value="{{ student.email }}" required>
+            <input type="text" name="address" value="{{ student.address }}">
+            <input type="text" name="placement_record" value="{{ student.placement_record }}">
+            <input type="text" name="marks" value="{{ student.marks }}">
+            <button type="submit">Update Student</button>
+        </form>
+    </div>
+</body>
+</html>

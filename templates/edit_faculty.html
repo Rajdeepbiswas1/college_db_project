@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Faculty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add-faculty">Add Faculty</a>
+        <a href="/view-faculty">View Faculty</a>
+    </nav>
+
+    <div class="container">
+        <h1>Edit Faculty</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="name" value="{{ faculty.name }}" required>
+            <input type="text" name="employee_id" value="{{ faculty.employee_id }}" required>
+            <input type="email" name="email" value="{{ faculty.email }}" required>
+            <input type="text" name="department" value="{{ faculty.department }}">
+            <input type="text" name="phone" value="{{ faculty.phone }}">
+            <button type="submit">Update Faculty</button>
+        </form>
+    </div>
+</body>
+</html>
